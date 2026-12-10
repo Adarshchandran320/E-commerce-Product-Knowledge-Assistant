@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSense — AI Product Knowledge Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#1E293B',
+        'background': '#FFFFFF',
+        'on-background': '#111827',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F9FA',
+        'surface-container': '#F3F4F6',
+        'surface-container-high': '#E5E7EB',
+        'on-surface': '#111827',
+        'on-surface-variant': '#6B7280',
+        'outline': '#9CA3AF',
+        'outline-variant': '#E5E7EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'tile-headphones': '#1F2937',
+        'tile-watches': '#F59E0B',
+        'tile-laptops': '#DC2626',
+        'tile-speakers': '#1D4ED8',
+        'tile-gaming': '#E5E7EB',
+        'tile-rings': '#15803D',
+        'on-tile-dark': '#FFFFFF',
+        'on-tile-light': '#111827',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Workspace Tabs Bar -->
+    <header class="border-b border-outline-variant bg-surface px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../product-catalog/ShopSenseCatalog.html" class="flex items-center gap-gutter-sm text-on-surface hover:opacity-90">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ShopSense</span>
+        </a>
+
+        <!-- Top Tabs: Assistant, New Chat, History -->
+        <nav aria-label="Assistant workspace tabs">
+          <div role="tablist" class="flex items-center gap-gutter-xs">
+            <button role="tab" aria-selected="true" type="button" data-component-id="tab-assistant" data-component-type="tabs" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-primary-container text-on-primary-container rounded-md font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-lg">Assistant</span>
+            </button>
+            <button role="tab" aria-selected="false" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">New Chat</span>
+            </button>
+            <button role="tab" aria-selected="false" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg">History</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../product-catalog/ShopSenseCatalog.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface-container-low border border-outline-variant rounded-md font-label text-label-sm text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-sm">Browse Catalog</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Split Pane: Left 55% Chat, Right 45% Product Detail Panel -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[55%_45%] bg-surface">
+
+      <!-- Left 55%: Chat Column -->
+      <section aria-label="AI Product Knowledge Chat" class="flex flex-col justify-between border-r border-outline-variant px-gutter-xl py-gutter-lg gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg max-w-3xl">
+
+          <!-- User Question Bubble -->
+          <div class="flex justify-end">
+            <div class="bg-surface-container rounded-md px-gutter-md py-gutter-sm max-w-lg border border-outline-variant">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                I&#39;m looking for a titanium smart ring under $400 with at least 7 days of battery life and reliable sleep tracking.
+              </p>
+            </div>
+          </div>
+
+          <!-- Assistant Answer with Inline Numbered Citations -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">ShopSense Knowledge Assistant</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty max-w-prose leading-relaxed">
+              Based on verified technical specifications and user manuals, the <strong class="font-semibold text-on-surface">Oura Ring 4</strong> ($349.00) is the strongest match under $400. Its Smart Sensing architecture adapts LED sampling frequency during rest to deliver up to 8 days of battery life
+              <a href="#source-1" class="inline-flex items-center justify-center px-1.5 py-0.5 mx-0.5 bg-primary-container text-on-primary-container rounded font-mono text-mono-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">[1]</a>
+              while tracking sleep stages, blood oxygen, and overnight heart rate variability across recessed titanium sensors
+              <a href="#source-2" class="inline-flex items-center justify-center px-1.5 py-0.5 mx-0.5 bg-primary-container text-on-primary-container rounded font-mono text-mono-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">[2]</a>.
+              If you prefer a subscription-free option in the same budget, the Galaxy Ring offers 7-day endurance on Android devices
+              <a href="#source-3" class="inline-flex items-center justify-center px-1.5 py-0.5 mx-0.5 bg-primary-container text-on-primary-container rounded font-mono text-mono-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">[3]</a>.
+            </p>
+          </div>
+
+          <!-- Row of 3 Compact Product Cards -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Matched Products</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+              <!-- Card 1 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border-2 border-primary rounded-md p-gutter-sm flex flex-col gap-gutter-sm">
+                <div class="bg-surface-container-low rounded aspect-square flex items-center justify-center overflow-hidden p-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrADStz7tiUcLKZPfKilOQoS_w3KJ_XY746v72mJnRane1drrCiuTeegxnMauBmtZKQfP1XQfoPbndb5pyoDYgsAY806fpPlThY46NQQ3lfboaJWTgRIYgLlPdl3AiTmFyBPk_eX_PV1IdAh7y95sIVQB9apA1ILnL6lgdJrb4JHefXKuwXWAbbB5C89n7gbsJEHELYRYqdtTltxPUsq_qe_2NgWYzRj5fxt9IzQI2zz10IR3Q" alt="Oura Ring 4 in brushed rose gold" class="w-full h-full object-contain">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Oura Ring 4</h3>
+                  <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$349.00</span>
+                    <button type="button" onclick="selectProduct(0)" class="px-gutter-sm py-gutter-xs bg-primary text-on-primary rounded font-label text-label-sm hover:opacity-95 transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-sm">View</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+                <div class="bg-surface-container-low rounded aspect-square flex items-center justify-center overflow-hidden p-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjH_NSOrhj9eLOnULITf99On38Z0rMHmN1qzy2n0TieA40jNThcao973rZ7TpoFjj1BWCVHYcj6le--kbbP83Y0lo4G6xchaL1OwhnfFe1JM2eZn6SxMdhf492x9jQ7jzfINaF4F9ZkEAGPpW8zDG_B3R6omMhtS4qlNLrMl248iAwrnuM0Lm-rPnBJycfOk5xKu0bySNYRgy-RT3Rx6qOKdMhCmYaN3keoBx2bNGSQjIij-BJ" alt="Galaxy Ring in brushed silver titanium" class="w-full h-full object-contain">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Galaxy Ring</h3>
+                  <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$399.99</span>
+                    <button type="button" onclick="selectProduct(1)" class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface border border-outline-variant rounded font-label text-label-sm hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-sm">View</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+                <div class="bg-surface-container-low rounded aspect-square flex items-center justify-center overflow-hidden p-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzev_ssNn1Vnr7g8B4X65TSbJYb3w7qGHYVf0ceddLNRHvvx-SmUC9oYDkZgnndG7fnU9S5M6Fl22YgAovw3RExqk274O6O9ot_TbTyklMalxJVwjn9Sf8RHs0CWIExLgE8eNyVBresRKFBXxq2t8p_5fpFXFk4QdIuUrqBl2V56PVuWqrkgHsQPkjgJmsuv5rUXb287SicR8xiDFCcOhpptSx4Qh0UcWgiWn-2AAq1FbJAoc" alt="Ultrahuman Ring Air in matte black" class="w-full h-full object-contain">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ultrahuman Air</h3>
+                  <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$349.00</span>
+                    <button type="button" onclick="selectProduct(2)" class="px-gutter-sm py-gutter-xs bg-surface-container text-on-surface border border-outline-variant rounded font-label text-label-sm hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-sm">View</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Sources Section -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sources</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">3 verified documents</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm items-stretch">
+              <article id="source-1" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-sm flex flex-col justify-between gap-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">[1]</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 bg-primary-container text-on-primary-container rounded-full font-label text-label-sm">Manual</span>
+                  </div>
+                  <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Oura 4 User Manual</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Smart Sensing adapts LED duty cycles during sleep, extending battery endurance up to 8 days.
+                  </p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Page 14</span>
+              </article>
+
+              <article id="source-2" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-sm flex flex-col justify-between gap-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">[2]</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 bg-secondary-container text-on-secondary-container rounded-full font-label text-label-sm">Spec</span>
+                  </div>
+                  <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Oura 4 Spec Sheet</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Recessed 18-path optical PPG array, NTC temperature sensor, and 100m water resistance.
+                  </p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Page 2</span>
+              </article>
+
+              <article id="source-3" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-sm flex flex-col justify-between gap-gutter-xs">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">[3]</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 bg-success-container text-on-success-container rounded-full font-label text-label-sm">Warranty</span>
+                  </div>
+                  <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Hardware Warranty</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    1-year standard limited hardware warranty covering battery retention and sensor calibration.
+                  </p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Page 5</span>
+              </article>
+            </div>
+          </div>
+
+          <!-- Suggested Follow-Up Question Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-gutter-md py-gutter-xs bg-surface-container-low border border-outline-variant rounded-full font-label text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Compare sleep accuracy vs Galaxy Ring</span>
+            </button>
+            <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-gutter-md py-gutter-xs bg-surface-container-low border border-outline-variant rounded-full font-label text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Does it require a monthly membership?</span>
+            </button>
+            <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-gutter-md py-gutter-xs bg-surface-container-low border border-outline-variant rounded-full font-label text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Is it safe for sauna and swimming?</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Message Input -->
+        <div class="max-w-3xl pt-gutter-sm">
+          <form onsubmit="return false;" class="flex items-center gap-gutter-sm bg-surface border border-outline-variant rounded-md p-gutter-xs focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+            <input type="text" aria-label="Ask about any product, manual, or specification" placeholder="Ask about any product, manual, or specification..." class="flex-1 border-0 bg-transparent px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Send message" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 bg-primary text-on-primary rounded font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right 45%: Product Detail Panel (NO add to cart, NO checkout, NO order confirmation) -->
+      <aside aria-label="Selected Product Knowledge Panel" class="bg-surface-container-low px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Product Image Carousel -->
+        <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative bg-surface-container-low rounded aspect-[16/10] flex items-center justify-center overflow-hidden">
+            <img id="carousel-img" src="https://lh3.googleusercontent.com/aida/ALJJyrADStz7tiUcLKZPfKilOQoS_w3KJ_XY746v72mJnRane1drrCiuTeegxnMauBmtZKQfP1XQfoPbndb5pyoDYgsAY806fpPlThY46NQQ3lfboaJWTgRIYgLlPdl3AiTmFyBPk_eX_PV1IdAh7y95sIVQB9apA1ILnL6lgdJrb4JHefXKuwXWAbbB5C89n7gbsJEHELYRYqdtTltxPUsq_qe_2NgWYzRj5fxt9IzQI2zz10IR3Q" alt="Oura Ring 4 product view" class="w-56 h-56 object-contain">
+            <div class="absolute right-3 top-1/2 -translate-y-1/2 flex flex-col gap-gutter-xs">
+              <button type="button" onclick="prevSlide()" aria-label="Previous product image" class="inline-flex items-center justify-center w-8 h-8 bg-surface border border-outline-variant rounded text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" onclick="nextSlide()" aria-label="Next product image" class="inline-flex items-center justify-center w-8 h-8 bg-surface border border-outline-variant rounded text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-gutter-xs">
+            <span id="dot-0" class="w-4 h-1.5 rounded-full bg-primary"></span>
+            <span id="dot-1" class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+            <span id="dot-2" class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+          </div>
+        </div>
+
+        <!-- Product Header: Name, Price, Rating -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-baseline justify-between gap-gutter-md">
+            <h1 id="panel-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Oura Ring 4</h1>
+            <span id="panel-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$349.00</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <div class="flex items-center text-warning" aria-label="Rated 5.0 out of 5">
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">5.0 (2,140 reviews)</span>
+          </div>
+        </div>
+
+        <!-- Knowledge Tabs: Details | Specs | Docs | Sources -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+          <div role="tablist" aria-label="Product knowledge tabs" class="flex items-center gap-gutter-lg border-b border-outline-variant">
+            <button role="tab" id="ptab-details" aria-selected="false" aria-controls="ppanel-details" tabindex="-1" onclick="switchPanelTab(&#39;details&#39;)" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Details</span>
+            </button>
+            <button role="tab" id="ptab-specs" aria-selected="true" aria-controls="ppanel-specs" tabindex="0" onclick="switchPanelTab(&#39;specs&#39;)" class="pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Specs</span>
+            </button>
+            <button role="tab" id="ptab-docs" aria-selected="false" aria-controls="ppanel-docs" tabindex="-1" onclick="switchPanelTab(&#39;docs&#39;)" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Docs</span>
+            </button>
+            <button role="tab" id="ptab-sources" aria-selected="false" aria-controls="ppanel-sources" tabindex="-1" onclick="switchPanelTab(&#39;sources&#39;)" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Sources</span>
+            </button>
+          </div>
+
+          <!-- Specs Tab Panel (Clean Two-Column Table) -->
+          <div role="tabpanel" id="ppanel-specs" aria-labelledby="ptab-specs" class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">
+                    <span data-design-text-token="label-sm">Specification</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">
+                    <span data-design-text-token="label-sm">Value</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Chassis Material</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Grade 5 Titanium (PVD)</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Battery Endurance</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums"><span data-design-text-token="body-md">Up to 8 days per charge</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Water Resistance</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums"><span data-design-text-token="body-md">100m (10 ATM)</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Sensors</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">18-path PPG, SpO2, NTC temp</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Weight</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums"><span data-design-text-token="body-md">3.3g – 5.2g (size dependent)</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Compatibility</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface"><span data-design-text-token="body-md">iOS 16+ &amp; Android 10+</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Details Tab Panel -->
+          <div role="tabpanel" id="ppanel-details" aria-labelledby="ptab-details" hidden class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              Oura Ring 4 features recessed optical sensors inside a seamless all-titanium inner band, eliminating sensor bumps for all-day comfort and accurate overnight sleep-stage detection.
+            </p>
+            <a href="../product-detail/ShopSenseProductDetail.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary hover:underline">
+              <span data-design-text-token="label-sm">Open full product page</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Docs Tab Panel -->
+          <div role="tabpanel" id="ppanel-docs" aria-labelledby="ptab-docs" hidden class="bg-surface border border-outline-variant rounded-md divide-y divide-outline-variant">
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 bg-primary-container text-on-primary-container rounded-full font-label text-label-sm">Manual</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Oura Ring 4 User Manual (PDF)</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">View</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 bg-secondary-container text-on-secondary-container rounded-full font-label text-label-sm">Spec</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Hardware &amp; Sensor Datasheet</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">View</span>
+            </div>
+          </div>
+
+          <!-- Sources Tab Panel -->
+          <div role="tabpanel" id="ppanel-sources" aria-labelledby="ptab-sources" hidden class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              All figures in this panel are grounded in the Oura Ring 4 User Manual (Rev 4.2) and Official Hardware Warranty Policy.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="4cb22a0ea8a99ef6===../../images/ring_gold.jpg|||c597552ef8b9d276===../../images/ring_silver.jpg|||8712b7ad29607cef===../../images/ring_black.jpg">
+    const slides = [
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrADStz7tiUcLKZPfKilOQoS_w3KJ_XY746v72mJnRane1drrCiuTeegxnMauBmtZKQfP1XQfoPbndb5pyoDYgsAY806fpPlThY46NQQ3lfboaJWTgRIYgLlPdl3AiTmFyBPk_eX_PV1IdAh7y95sIVQB9apA1ILnL6lgdJrb4JHefXKuwXWAbbB5C89n7gbsJEHELYRYqdtTltxPUsq_qe_2NgWYzRj5fxt9IzQI2zz10IR3Q', title: 'Oura Ring 4', price: '$349.00' },
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrCjH_NSOrhj9eLOnULITf99On38Z0rMHmN1qzy2n0TieA40jNThcao973rZ7TpoFjj1BWCVHYcj6le--kbbP83Y0lo4G6xchaL1OwhnfFe1JM2eZn6SxMdhf492x9jQ7jzfINaF4F9ZkEAGPpW8zDG_B3R6omMhtS4qlNLrMl248iAwrnuM0Lm-rPnBJycfOk5xKu0bySNYRgy-RT3Rx6qOKdMhCmYaN3keoBx2bNGSQjIij-BJ', title: 'Galaxy Ring', price: '$399.99' },
+      { img: 'https://lh3.googleusercontent.com/aida/ALJJyrAzev_ssNn1Vnr7g8B4X65TSbJYb3w7qGHYVf0ceddLNRHvvx-SmUC9oYDkZgnndG7fnU9S5M6Fl22YgAovw3RExqk274O6O9ot_TbTyklMalxJVwjn9Sf8RHs0CWIExLgE8eNyVBresRKFBXxq2t8p_5fpFXFk4QdIuUrqBl2V56PVuWqrkgHsQPkjgJmsuv5rUXb287SicR8xiDFCcOhpptSx4Qh0UcWgiWn-2AAq1FbJAoc', title: 'Ultrahuman Ring Air', price: '$349.00' }
+    ];
+    let currentSlide = 0;
+
+    function updateSlide() {
+      document.getElementById('carousel-img').src = slides[currentSlide].img;
+      for (let i = 0; i < 3; i++) {
+        const dot = document.getElementById('dot-' + i);
+        if (i === currentSlide) {
+          dot.className = 'w-4 h-1.5 rounded-full bg-primary';
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-outline-variant';
+        }
+      }
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      updateSlide();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      updateSlide();
+    }
+
+    function selectProduct(idx) {
+      currentSlide = idx;
+      updateSlide();
+      document.getElementById('panel-title').textContent = slides[idx].title;
+      document.getElementById('panel-price').textContent = slides[idx].price;
+    }
+
+    function switchPanelTab(tabName) {
+      const tabs = ['details', 'specs', 'docs', 'sources'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('ptab-' + t);
+        const panel = document.getElementById('ppanel-' + t);
+        const active = t === tabName;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        btn.className = active
+          ? 'pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg'
+          : 'pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg';
+        if (active) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

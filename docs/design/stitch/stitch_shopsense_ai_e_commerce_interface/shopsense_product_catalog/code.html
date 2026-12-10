@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSense — Product Catalog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#1E293B',
+        'background': '#FFFFFF',
+        'on-background': '#111827',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F9FA',
+        'surface-container': '#F3F4F6',
+        'surface-container-high': '#E5E7EB',
+        'on-surface': '#111827',
+        'on-surface-variant': '#6B7280',
+        'outline': '#9CA3AF',
+        'outline-variant': '#E5E7EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'tile-headphones': '#1F2937',
+        'tile-watches': '#F59E0B',
+        'tile-laptops': '#DC2626',
+        'tile-speakers': '#1D4ED8',
+        'tile-gaming': '#E5E7EB',
+        'tile-rings': '#15803D',
+        'on-tile-dark': '#FFFFFF',
+        'on-tile-light': '#111827',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header: Logo, Nav, Search Bar, Account Icon -->
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="ShopSenseCatalog.html" class="flex items-center gap-gutter-sm text-on-surface">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ShopSense</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="ShopSenseCatalog.html" class="font-label text-label-lg text-primary"><span data-design-text-token="label-lg">Catalog</span></a>
+            <a href="../ai-assistant/ShopSenseAssistant.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">AI Assistant</span></a>
+            <a href="../product-detail/ShopSenseProductDetail.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Spec Guides</span></a>
+            <a href="../ai-assistant/ShopSenseAssistant.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface"><span data-design-text-token="label-lg">Warranties</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-md">
+          <div class="relative flex-1">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input type="search" aria-label="Search catalog" placeholder="Search products or models..." class="w-full pl-9 pr-gutter-md py-gutter-xs bg-surface-container-low border border-outline-variant rounded-md font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <button type="button" aria-label="Account" class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-outline-variant bg-surface text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Prominent "Ask anything about our products" Input + 3 Example Question Chips -->
+      <section aria-label="Ask ShopSense AI" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">auto_awesome</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ask anything about our products</h1>
+        </div>
+        <form onsubmit="return false;" class="flex items-center gap-gutter-sm bg-surface border border-outline-variant rounded-md p-gutter-xs focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+          <input type="text" aria-label="Ask anything about our products" placeholder="Ask about battery life, compatibility, dimensions, or warranty coverage..." class="flex-1 border-0 bg-transparent px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          <a href="../ai-assistant/ShopSenseAssistant.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-primary text-on-primary rounded font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Ask AI</span>
+          </a>
+        </form>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface border border-outline-variant rounded-full font-label text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm">Which ANC headphones last over 30 hours?</span>
+          </button>
+          <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface border border-outline-variant rounded-full font-label text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm">Compare laptops with 16GB RAM under $1,400</span>
+          </button>
+          <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface border border-outline-variant rounded-full font-label text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm">Do smart rings require a subscription?</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Row of 6 Colorful Category Tiles -->
+      <section aria-label="Product categories" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+        <a href="#catalog-grid" class="h-full bg-tile-headphones text-on-tile-dark rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[140px] hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Audio</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Headphones</h2>
+          </div>
+          <div class="flex justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNBCERT7P5uUPSchKat4F5RBFKVT8YbSwO_3aXk69kqOYmd4dKp9kL7BS3c_aAaT1tm6KXqi6wS3uoxWVHOtaxyXBz-D6wQ-o0ELFL4tZ4QGU7fm1fq1M4LgK6D7oBlm4c7MOI3D_W72PcQAqbhx529Y4-dvhMZlSHIa8kQ-uVHrNQ6T3SauAIREgfRPSRj1ZAGNk-xBmq1DodZicuy8rrfWfZq5wV1DkD7WGsk37BUs2NYRZM--O-6x4" alt="Wireless headphones" class="w-16 h-16 object-contain rounded">
+          </div>
+        </a>
+
+        <a href="#catalog-grid" class="h-full bg-tile-watches text-on-tile-light rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[140px] hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Wearables</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Watches</h2>
+          </div>
+          <div class="flex justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSr7GqF0IigBfsz_W0Eqy_t4-VrLy9SgdXSM_vQgaZA-BNy_i4qgyeXUxc6Cg9Nxw8D6eaMX6Cu6eMuxLo7NnusYpTJRKkyFYiKN3qIYxgh2DhJrXga_BMnhLBkEzEfIZe7aBID-Efok1xPwA01gDsbtx1FWKpAZhsu1LdhldvnCvuuZ67xwWNLc8QiCMSU81RMecC66qg2NfchhJc80r9cNyr6sxVucHpvR7OTTlk9tw1ACfzVu9X2hUQ" alt="Smartwatch" class="w-16 h-16 object-contain rounded">
+          </div>
+        </a>
+
+        <a href="#catalog-grid" class="h-full bg-tile-laptops text-on-tile-dark rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[140px] hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Computing</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Laptops</h2>
+          </div>
+          <div class="flex justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBUNEFYgRHFchk_Fg1hFrcvSUVM_HzO3iHP7M1gaBvMVRJi5pRPgiPjOXkImB-m5Vy6xza-hNDc2sSO6DJlqtlpTyPQtTdEzJ1JO4agHr96OumfeIIRxBEj8cqMLLeljcRhxNLN4PZ-jD4R7DmXQsGck1FBTDkCFZMzSR_Qw3hKDei6htPPawzZ1nilGGcyMezsBtLEMVsFf2n-BsOJHtEV2ctffr-B2S4TNjOeglTOpTG0ryyTTo" alt="Ultrabook laptop" class="w-16 h-16 object-contain rounded">
+          </div>
+        </a>
+
+        <a href="#catalog-grid" class="h-full bg-tile-speakers text-on-tile-dark rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[140px] hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Speakers</h2>
+          </div>
+          <div class="flex justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpesNcFmKqytxBTe4Z53_c0g3USM73FsulwVXdS3f407UdjmM5ri_maibsc8waT3zP45icUL-jwLgxlcvnZFsZu0xyaCi3PqYgxAv6WlWcdr7Vg7NFhO41iU2TLeAaMZaiOYmvT0lKdXL1JI_qP5gu3pO3DGN-NnsMVBIo_nu0HP1R-xtDBIdSI3VqASmifKxFV-aauFFw29hM8r5WVNPVlF6im0B68qzjIYC_f1bsHkC-OhLifUTwuA" alt="Smart speaker" class="w-16 h-16 object-contain rounded">
+          </div>
+        </a>
+
+        <a href="#catalog-grid" class="h-full bg-tile-gaming text-on-tile-light rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[140px] hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Play</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Gaming</h2>
+          </div>
+          <div class="flex justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrmebJsbgEj8Sb66uGpzaPPqQ0HDqGvZylkRY7Vz1WZkE2dKT3jACCfAHeYDQs_ikszYaMjc1Y2355WM_0VfEoB8QP4pT68jtNzzNKmtGVqJZZqnSuOQWw92jrmFz8WrqNAJhk1HufUZ6TgvQ2hW8hjVKO_VaKyGmitlNeG9laD4y0Zx9HxyQ0s-GzNZnmz8_RYFb9p8F_XhBNJdocLZ1bB4Zr4K0tGL2VtxgserjUh95r2fTCQh3fUd7orA" alt="Gaming controller" class="w-16 h-16 object-contain rounded">
+          </div>
+        </a>
+
+        <a href="#catalog-grid" class="h-full bg-tile-rings text-on-tile-dark rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm min-h-[140px] hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Health</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Smart Rings</h2>
+          </div>
+          <div class="flex justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADStz7tiUcLKZPfKilOQoS_w3KJ_XY746v72mJnRane1drrCiuTeegxnMauBmtZKQfP1XQfoPbndb5pyoDYgsAY806fpPlThY46NQQ3lfboaJWTgRIYgLlPdl3AiTmFyBPk_eX_PV1IdAh7y95sIVQB9apA1ILnL6lgdJrb4JHefXKuwXWAbbB5C89n7gbsJEHELYRYqdtTltxPUsq_qe_2NgWYzRj5fxt9IzQI2zz10IR3Q" alt="Smart ring" class="w-16 h-16 object-contain rounded">
+          </div>
+        </a>
+      </section>
+
+      <!-- Left Filter Sidebar + 8-Card Product Grid -->
+      <section id="catalog-grid" class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-gutter-xl items-start">
+
+        <!-- Left Filter Sidebar -->
+        <aside aria-label="Catalog filters" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Filters</h2>
+            <button type="button" class="font-label text-label-sm text-primary hover:underline"><span data-design-text-token="label-sm">Reset</span></button>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Category</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">All Electronics</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">Headphones</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">Smart Rings</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">Watches</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">Laptops</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Brand Filter -->
+          <div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Brand</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">Oura</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">Sony</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">Samsung</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">Sonos</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+                <span data-design-text-token="body-sm">ASUS</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Range Slider -->
+          <div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Price Range</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">$0 – $1,500</span>
+            </div>
+            <input type="range" min="0" max="2000" value="1500" aria-label="Maximum price" class="w-full accent-primary cursor-pointer">
+            <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">$0</span>
+              <span data-design-text-token="mono-sm">$2,000</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid of 8 Cards + Pagination -->
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Showing 8 of 24 verified products</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Product 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+              <a href="../product-detail/ShopSenseProductDetail.html" class="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNBCERT7P5uUPSchKat4F5RBFKVT8YbSwO_3aXk69kqOYmd4dKp9kL7BS3c_aAaT1tm6KXqi6wS3uoxWVHOtaxyXBz-D6wQ-o0ELFL4tZ4QGU7fm1fq1M4LgK6D7oBlm4c7MOI3D_W72PcQAqbhx529Y4-dvhMZlSHIa8kQ-uVHrNQ6T3SauAIREgfRPSRj1ZAGNk-xBmq1DodZicuy8rrfWfZq5wV1DkD7WGsk37BUs2NYRZM--O-6x4" alt="Sony WH-1000XM5 Headphones" class="w-full h-full object-contain">
+              </a>
+              <div class="flex flex-col gap-gutter-xs flex-1 justify-between">
+                <a href="../product-detail/ShopSenseProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Sony WH-1000XM5</span></a>
+                <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$349.00</span>
+                  <a href="../ai-assistant/ShopSenseAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm">Ask AI</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+              <a href="../product-detail/ShopSenseProductDetail.html" class="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrADStz7tiUcLKZPfKilOQoS_w3KJ_XY746v72mJnRane1drrCiuTeegxnMauBmtZKQfP1XQfoPbndb5pyoDYgsAY806fpPlThY46NQQ3lfboaJWTgRIYgLlPdl3AiTmFyBPk_eX_PV1IdAh7y95sIVQB9apA1ILnL6lgdJrb4JHefXKuwXWAbbB5C89n7gbsJEHELYRYqdtTltxPUsq_qe_2NgWYzRj5fxt9IzQI2zz10IR3Q" alt="Oura Ring 4 Titanium" class="w-full h-full object-contain">
+              </a>
+              <div class="flex flex-col gap-gutter-xs flex-1 justify-between">
+                <a href="../product-detail/ShopSenseProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Oura Ring 4</span></a>
+                <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$349.00</span>
+                  <a href="../ai-assistant/ShopSenseAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm">Ask AI</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+              <a href="../product-detail/ShopSenseProductDetail.html" class="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSr7GqF0IigBfsz_W0Eqy_t4-VrLy9SgdXSM_vQgaZA-BNy_i4qgyeXUxc6Cg9Nxw8D6eaMX6Cu6eMuxLo7NnusYpTJRKkyFYiKN3qIYxgh2DhJrXga_BMnhLBkEzEfIZe7aBID-Efok1xPwA01gDsbtx1FWKpAZhsu1LdhldvnCvuuZ67xwWNLc8QiCMSU81RMecC66qg2NfchhJc80r9cNyr6sxVucHpvR7OTTlk9tw1ACfzVu9X2hUQ" alt="Galaxy Watch Ultra" class="w-full h-full object-contain">
+              </a>
+              <div class="flex flex-col gap-gutter-xs flex-1 justify-between">
+                <a href="../product-detail/ShopSenseProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Galaxy Watch Ultra</span></a>
+                <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$649.00</span>
+                  <a href="../ai-assistant/ShopSenseAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm">Ask AI</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+              <a href="../product-detail/ShopSenseProductDetail.html" class="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBUNEFYgRHFchk_Fg1hFrcvSUVM_HzO3iHP7M1gaBvMVRJi5pRPgiPjOXkImB-m5Vy6xza-hNDc2sSO6DJlqtlpTyPQtTdEzJ1JO4agHr96OumfeIIRxBEj8cqMLLeljcRhxNLN4PZ-jD4R7DmXQsGck1FBTDkCFZMzSR_Qw3hKDei6htPPawzZ1nilGGcyMezsBtLEMVsFf2n-BsOJHtEV2ctffr-B2S4TNjOeglTOpTG0ryyTTo" alt="ZenBook Pro 14 OLED" class="w-full h-full object-contain">
+              </a>
+              <div class="flex flex-col gap-gutter-xs flex-1 justify-between">
+                <a href="../product-detail/ShopSenseProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">ZenBook Pro 14</span></a>
+                <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$1,399.00</span>
+                  <a href="../ai-assistant/ShopSenseAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm">Ask AI</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+              <a href="../product-detail/ShopSenseProductDetail.html" class="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpesNcFmKqytxBTe4Z53_c0g3USM73FsulwVXdS3f407UdjmM5ri_maibsc8waT3zP45icUL-jwLgxlcvnZFsZu0xyaCi3PqYgxAv6WlWcdr7Vg7NFhO41iU2TLeAaMZaiOYmvT0lKdXL1JI_qP5gu3pO3DGN-NnsMVBIo_nu0HP1R-xtDBIdSI3VqASmifKxFV-aauFFw29hM8r5WVNPVlF6im0B68qzjIYC_f1bsHkC-OhLifUTwuA" alt="Sonos Era 100 Smart Speaker" class="w-full h-full object-contain">
+              </a>
+              <div class="flex flex-col gap-gutter-xs flex-1 justify-between">
+                <a href="../product-detail/ShopSenseProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Sonos Era 100</span></a>
+                <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$249.00</span>
+                  <a href="../ai-assistant/ShopSenseAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm">Ask AI</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 6 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+              <a href="../product-detail/ShopSenseProductDetail.html" class="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrmebJsbgEj8Sb66uGpzaPPqQ0HDqGvZylkRY7Vz1WZkE2dKT3jACCfAHeYDQs_ikszYaMjc1Y2355WM_0VfEoB8QP4pT68jtNzzNKmtGVqJZZqnSuOQWw92jrmFz8WrqNAJhk1HufUZ6TgvQ2hW8hjVKO_VaKyGmitlNeG9laD4y0Zx9HxyQ0s-GzNZnmz8_RYFb9p8F_XhBNJdocLZ1bB4Zr4K0tGL2VtxgserjUh95r2fTCQh3fUd7orA" alt="DualSense Edge Pro Controller" class="w-full h-full object-contain">
+              </a>
+              <div class="flex flex-col gap-gutter-xs flex-1 justify-between">
+                <a href="../product-detail/ShopSenseProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">DualSense Edge</span></a>
+                <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$199.00</span>
+                  <a href="../ai-assistant/ShopSenseAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm">Ask AI</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 7 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+              <a href="../product-detail/ShopSenseProductDetail.html" class="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwGVE2vHRksd7JQMIsG7prLcAtYpVPlUbDguAyRA3auf4r09_uUjibhCCTgd0zerzc3J9FNMVgOTHueKUqn8Hac3hhe9dbN82Y4yehtleHdxyE388jXOsQ7mTSf3QyVbuY6fux1wc0o-aM_xYAqcOxrzfkxQJP8znDSK4FroEeRkE8tkiGyUwqT2lh2X2WHS1e75Ie5hUnlInI9I8DCLjBii48vKob0kGPcRlZ5B8F-7_8O1dTMAh9uw" alt="QuietComfort Ultra Earbuds" class="w-full h-full object-contain">
+              </a>
+              <div class="flex flex-col gap-gutter-xs flex-1 justify-between">
+                <a href="../product-detail/ShopSenseProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">QC Ultra Earbuds</span></a>
+                <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$299.00</span>
+                  <a href="../ai-assistant/ShopSenseAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm">Ask AI</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 8 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
+              <a href="../product-detail/ShopSenseProductDetail.html" class="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDui0pTmf--JwO7p7-80s_68QkiCs0oxR-3VdzXnFVs3Ai9q0X8UmZ6z0IYR8abwLUmTR7t1CcQQJ4bMxt7rimKQvhAFraAq-ASQM7olixNVi4RAhCErlJBbCUJaZYZcZzarK3JufQ3v-sDOhcU1jpVDfjr683uTJRX9eA2OFAuKIKtBpanPUT9QcHGzWjoZoXwlznPRM-qVnKvjo6WtNgDZffVfafyCfBkoSMG62dPDxGY2yGd" alt="Galaxy Ring Titanium" class="w-full h-full object-contain">
+              </a>
+              <div class="flex flex-col gap-gutter-xs flex-1 justify-between">
+                <a href="../product-detail/ShopSenseProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary"><span data-design-text-token="title-md">Galaxy Ring</span></a>
+                <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$399.99</span>
+                  <a href="../ai-assistant/ShopSenseAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm">Ask AI</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Catalog pagination" class="flex items-center justify-center gap-gutter-xs pt-gutter-md">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-label text-label-sm text-on-surface-variant hover:border-primary hover:text-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+              <span data-design-text-token="label-sm">Previous</span>
+            </button>
+            <button type="button" aria-current="page" class="w-9 h-9 inline-flex items-center justify-center bg-primary text-on-primary rounded-md font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">1</span>
+            </button>
+            <button type="button" class="w-9 h-9 inline-flex items-center justify-center bg-surface border border-outline-variant rounded-md font-label text-label-sm text-on-surface hover:border-primary tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </button>
+            <button type="button" class="w-9 h-9 inline-flex items-center justify-center bg-surface border border-outline-variant rounded-md font-label text-label-sm text-on-surface hover:border-primary tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface border border-outline-variant rounded-md font-label text-label-sm text-on-surface hover:border-primary hover:text-primary">
+              <span data-design-text-token="label-sm">Next</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
