@@ -24,7 +24,9 @@ function toggleSelection(setter, value, onResetPage) {
 
 export default function CatalogPage({
   externalSearch = '',
+  initialCategory = '',
   onClearExternalSearch,
+  onSelectProduct,
   onAskIntent,
   assistantNotice = '',
 }) {
@@ -40,7 +42,9 @@ export default function CatalogPage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedCategories, setSelectedCategories] = useState(
+    initialCategory ? [initialCategory] : []
+  );
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [minPrice, setMinPrice] = useState(MIN_PRICE_FLOOR);
@@ -55,6 +59,11 @@ export default function CatalogPage({
     setAppliedQuery(externalSearch);
     setPage(1);
   }, [externalSearch]);
+
+  useEffect(() => {
+    setSelectedCategories(initialCategory ? [initialCategory] : []);
+    setPage(1);
+  }, [initialCategory]);
 
   useEffect(() => {
     let cancelled = false;
@@ -301,6 +310,7 @@ export default function CatalogPage({
                 <ProductCard
                   key={product.slug}
                   product={product}
+                  onSelectProduct={onSelectProduct}
                   onAskAboutProduct={(selected) => {
                     if (onAskIntent) {
                       onAskIntent({

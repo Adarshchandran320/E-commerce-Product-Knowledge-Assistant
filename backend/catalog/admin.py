@@ -2,7 +2,7 @@
 
 from django.contrib import admin
 
-from .models import Category, Product
+from .models import Category, Product, ProductDocument
 
 
 @admin.register(Category)
@@ -26,3 +26,12 @@ class ProductAdmin(admin.ModelAdmin):
     @admin.display(boolean=True, description="In stock")
     def in_stock(self, obj: Product) -> bool:
         return obj.in_stock
+
+
+@admin.register(ProductDocument)
+class ProductDocumentAdmin(admin.ModelAdmin):
+    """Admin configuration for ProductDocument metadata pointers."""
+
+    list_display = ("title", "product", "doc_type", "file_path", "revision")
+    list_filter = ("doc_type", "product__category")
+    search_fields = ("title", "file_path", "product__name", "product__slug")

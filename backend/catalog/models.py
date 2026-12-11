@@ -1,5 +1,8 @@
-"""Authoritative catalog models for Category and Product."""
+"""Authoritative catalog models for Category, Product, and ProductDocument."""
 
+from pathlib import Path
+
+from django.conf import settings
 from django.db import models
 
 
@@ -35,6 +38,7 @@ class Product(models.Model):
     summary = models.TextField(blank=True)
     images = models.JSONField(default=list, blank=True)
     specs = models.JSONField(default=dict, blank=True)
+    warranty = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -48,3 +52,51 @@ class Product(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+class ProductDocument(models.Model):
+    """Metadata pointer to a Product Document stored on disk."""
+
+    DOC_TYPE_MANUAL = "manual"
+    DOC_TYPE_SPEC = "spec"
+    DOC_TYPE_WARRANTY = "warranty"
+    DOC_TYPE_FAQ = "faq"
+
+    DOC_TYPE_CHOICES = [
+        (DOC_TYPE_MANUAL, "Manual"),
+        (DOC_TYPE_SPEC, "Spec Sheet"),
+        (DOC_TYPE_WARRANTY, "Warranty"),
+        (DOC_TYPE_FAQ, "FAQ"),
+    ]
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name="documents",
+    )
+    title = models.CharField(max_length=255)
+    doc_type = models.CharField(max_length=20, choices=DOC_TYPE_CHOICES)
+    file_path = models.CharField(max_length=500)
+    revision = models.CharField(max_length=50, default="1.0")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["product", "file_path"],
+                name="unique_product_document_path",
+            )
+        ]
+
+    def resolve_disk_path(self) -> Path:
+        """Resolve relative file_path safely inside backend/data/documents/."""
+        docs_root = (Path(settings.BASE_DIR) / "data" / "documents").resolve()
+        candidate = (Path(settings.BASE_DIR) / self.file_path).resolve()
+        if not candidate.is_relative_to(docs_root):
+            raise ValueError(f"Document path outside allowed root: {self.file_path}")
+        return candidate
+
+    def __str__(self) -> str:
+        return f"{self.product.name} — {self.title}"

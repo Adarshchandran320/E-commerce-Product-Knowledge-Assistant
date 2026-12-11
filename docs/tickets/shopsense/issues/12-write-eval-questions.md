@@ -2,7 +2,7 @@
 
 **What to build:** Author the 25-question evaluation file (`questions.json`) covering store-wide grounded questions, scoped category/product questions, DB price/stock queries, seed-doc traps, and unanswerable out-of-doc questions with expected targets so the `run_eval` harness can score retrieval and refusal behavior objectively.
 
-**Blocked by:** 06: Write seed documents
+**Blocked by:** None (can start immediately)
 
 **Status:** ready-for-human
 

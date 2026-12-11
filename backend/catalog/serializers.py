@@ -1,8 +1,8 @@
-"""DRF serializers for Category and Product."""
+"""DRF serializers for Category, Product, and ProductDocument."""
 
 from rest_framework import serializers
 
-from .models import Category, Product
+from .models import Category, Product, ProductDocument
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -42,3 +42,25 @@ class ProductSerializer(serializers.ModelSerializer):
 
     def get_image(self, obj: Product) -> str | None:
         return obj.images[0] if obj.images else None
+
+
+class ProductDocumentSerializer(serializers.ModelSerializer):
+    """Serialize ProductDocument metadata with a URL for raw markdown text."""
+
+    raw_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ProductDocument
+        fields = ("id", "title", "doc_type", "file_path", "revision", "raw_url")
+
+    def get_raw_url(self, obj: ProductDocument) -> str:
+        return f"/api/products/{obj.product.slug}/documents/{obj.id}/raw/"
+
+
+class ProductDetailSerializer(ProductSerializer):
+    """Serialize full Product detail including warranty and document metadata."""
+
+    documents = ProductDocumentSerializer(many=True, read_only=True)
+
+    class Meta(ProductSerializer.Meta):
+        fields = ProductSerializer.Meta.fields + ("warranty", "documents")

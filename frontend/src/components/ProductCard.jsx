@@ -1,9 +1,21 @@
 import CategoryGlyph from './CategoryGlyph';
+import { handleSpaLinkClick } from '../utils/navigation';
 
-export default function ProductCard({ product, onAskAboutProduct }) {
+export default function ProductCard({
+  product,
+  onSelectProduct,
+  onAskAboutProduct,
+}) {
+  const detailPath = `/products/${encodeURIComponent(product.slug)}`;
+  const navigateDetail = onSelectProduct ? () => onSelectProduct(product.slug) : null;
+
   return (
     <article className="h-full bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change ease-state-change">
-      <div className="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md text-on-surface-variant">
+      <a
+        href={detailPath}
+        onClick={(event) => handleSpaLinkClick(event, detailPath, navigateDetail)}
+        className="bg-surface-container-low rounded aspect-square flex items-center justify-center p-gutter-md text-on-surface-variant"
+      >
         {product.image ? (
           <img
             src={product.image}
@@ -13,7 +25,7 @@ export default function ProductCard({ product, onAskAboutProduct }) {
         ) : (
           <CategoryGlyph slug={product.category_slug} />
         )}
-      </div>
+      </a>
 
       <div className="flex items-center justify-between gap-gutter-xs">
         <span className="font-label text-label-sm text-on-surface-variant">
@@ -31,7 +43,15 @@ export default function ProductCard({ product, onAskAboutProduct }) {
       </div>
 
       <div className="flex flex-col gap-gutter-xs flex-1 justify-between">
-        <h3 className="font-title text-title-md text-on-surface">{product.name}</h3>
+        <h3 className="font-title text-title-md text-on-surface">
+          <a
+            href={detailPath}
+            onClick={(event) => handleSpaLinkClick(event, detailPath, navigateDetail)}
+            className="hover:text-primary transition-colors duration-state-change ease-state-change"
+          >
+            {product.name}
+          </a>
+        </h3>
         <div className="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
           <span className="font-title text-title-md text-on-surface tabular-nums">
             ${product.price}

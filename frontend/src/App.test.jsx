@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
@@ -12,15 +12,53 @@ function mockAppFetch({ healthOk = true } = {}) {
     if (urlStr.startsWith('/api/categories/')) {
       return { ok: true, json: async () => [] };
     }
+    if (urlStr.startsWith('/api/products/aurora-x1/')) {
+      return {
+        ok: true,
+        json: async () => ({
+          id: 1,
+          slug: 'aurora-x1',
+          name: 'Aurora X1 Wireless Headphones',
+          brand: 'Aurora',
+          category: 'Audio',
+          category_slug: 'audio',
+          price: '199.00',
+          in_stock: true,
+          stock_count: 18,
+          summary: 'Over-ear ANC headphones.',
+          image: null,
+          images: [],
+          specs: { drivers: '40 mm dynamic' },
+          warranty: { duration: '2-year limited warranty' },
+          documents: [],
+        }),
+      };
+    }
     return {
       ok: true,
       json: async () => ({
-        count: 0,
+        count: 1,
         page: 1,
         page_size: 6,
         total_pages: 1,
-        brands: [],
-        results: [],
+        brands: ['Aurora'],
+        results: [
+          {
+            id: 1,
+            slug: 'aurora-x1',
+            name: 'Aurora X1 Wireless Headphones',
+            brand: 'Aurora',
+            category: 'Audio',
+            category_slug: 'audio',
+            price: '199.00',
+            in_stock: true,
+            stock_count: 18,
+            summary: 'Over-ear ANC headphones.',
+            image: null,
+            images: [],
+            specs: {},
+          },
+        ],
       }),
     };
   });
@@ -28,6 +66,7 @@ function mockAppFetch({ healthOk = true } = {}) {
 
 describe('ShopSense App', () => {
   afterEach(() => {
+    window.history.pushState({}, '', '/');
     vi.restoreAllMocks();
   });
 
@@ -52,6 +91,24 @@ describe('ShopSense App', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Offline')).toBeInTheDocument();
+    });
+  });
+
+  it('navigates from Catalog product link to ProductDetailPage', async () => {
+    mockAppFetch({ healthOk: true });
+
+    render(<App />);
+
+    const productLink = await screen.findByRole('link', {
+      name: 'Aurora X1 Wireless Headphones',
+    });
+    fireEvent.click(productLink);
+
+    await waitFor(() => {
+      expect(window.location.pathname).toBe('/products/aurora-x1');
+      expect(
+        screen.getByRole('heading', { name: 'Aurora X1 Wireless Headphones' })
+      ).toBeInTheDocument();
     });
   });
 });

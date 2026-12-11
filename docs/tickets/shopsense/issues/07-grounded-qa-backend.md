@@ -2,7 +2,7 @@
 
 **What to build:** The store-wide `POST /api/chat/` RAG pipeline returning `{answer, citations[], products[], followups[], answered_from_docs}`: retrieve chunks above `RAG_MIN_SIMILARITY` (default `0.35`), synthesize strict JSON `{"answer", "followups"}` via `rag/llm.py generate(prompt)` with safe plain-text fallback, run **v1 Stage 1 citation validation** (every `[n]` must map to a retrieved chunk in scope and match the named product when applicable; strip invalid `[n]` markers; fall back to **Ungrounded Answer** if zero valid citations survive), and hydrate `products[]` exclusively from SQLite. *(Embedding sentence-support check and sentence cleanup/renumbering are parked for v2.)*
 
-**Blocked by:** 02: Catalog models, seed catalog & catalog screen, 05: Section-bounded chunking & ChromaDB ingestion, 06: Write seed documents
+**Blocked by:** 02: Catalog models, seed catalog & catalog screen, 05: Section-bounded chunking & ChromaDB ingestion
 
 **Status:** ready-for-human
 

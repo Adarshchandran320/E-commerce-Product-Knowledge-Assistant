@@ -1,15 +1,17 @@
-"""DRF views for catalog categories and product filtering."""
+"""DRF views for catalog categories, products, details, and document raw views."""
 
 from decimal import Decimal, InvalidOperation
 import math
 
 from django.db.models import Count, Q
+from django.http import Http404, HttpResponse
+from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from .models import Category, Product
-from .serializers import CategorySerializer, ProductSerializer
+from .models import Category, Product, ProductDocument
+from .serializers import CategorySerializer, ProductDetailSerializer, ProductSerializer
 
 CATALOG_PAGE_SIZE = 6
 
@@ -122,3 +124,34 @@ def product_list(request):
             "results": serializer.data,
         }
     )
+
+
+@api_view(["GET"])
+def product_detail(request, slug: str):
+    """Return authoritative product details, specs, warranty, and document metadata."""
+    product = get_object_or_404(
+        Product.objects.select_related("category").prefetch_related("documents"),
+        slug=slug,
+    )
+    serializer = ProductDetailSerializer(product)
+    return Response(serializer.data)
+
+
+@api_view(["GET"])
+def product_document_raw(request, slug: str, doc_id: int):
+    """Return the raw markdown text for a ProductDocument directly from disk."""
+    document = get_object_or_404(
+        ProductDocument.objects.select_related("product"),
+        id=doc_id,
+        product__slug=slug,
+    )
+    try:
+        disk_path = document.resolve_disk_path()
+    except ValueError as exc:
+        raise Http404("Invalid document path") from exc
+
+    if not disk_path.is_file():
+        raise Http404("Document file not found")
+
+    raw_markdown = disk_path.read_text(encoding="utf-8")
+    return HttpResponse(raw_markdown, content_type="text/markdown; charset=utf-8")

@@ -14,6 +14,7 @@ def force_mock_llm_provider(monkeypatch, settings):
 
 @pytest.fixture(scope="session")
 def cached_minilm_model():
-    """Provide a single session-cached MiniLM model for slow embedding tests."""
-    sentence_transformers = pytest.importorskip("sentence_transformers")
-    return sentence_transformers.SentenceTransformer("all-MiniLM-L6-v2")
+    """Provide the single session-cached MiniLM model via rag.embeddings."""
+    from rag.embeddings import get_model
+
+    return get_model()
