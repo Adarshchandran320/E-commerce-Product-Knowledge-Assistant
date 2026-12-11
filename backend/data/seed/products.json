@@ -1,0 +1,245 @@
+{
+  "categories": [
+    {
+      "name": "Audio",
+      "slug": "audio",
+      "tile_token": "tile-headphones",
+      "description": "Wireless headphones and portable speakers engineered for clear, long-lasting sound."
+    },
+    {
+      "name": "Wearables",
+      "slug": "wearables",
+      "tile_token": "tile-watches",
+      "description": "Smartwatches and smart rings built for everyday health, sleep, and workout tracking."
+    },
+    {
+      "name": "Computing",
+      "slug": "computing",
+      "tile_token": "tile-laptops",
+      "description": "Lightweight laptops designed for work, study, and external display connectivity."
+    },
+    {
+      "name": "Gaming",
+      "slug": "gaming",
+      "tile_token": "tile-gaming",
+      "description": "Low-latency wireless controllers with customizable inputs for PC and handheld play."
+    }
+  ],
+  "products": [
+    {
+      "slug": "aurora-x1",
+      "name": "Aurora X1 Wireless Headphones",
+      "brand": "Aurora",
+      "category": "audio",
+      "price": "199.00",
+      "in_stock": true,
+      "stock_count": 18,
+      "summary": "Over-ear Bluetooth headphones with active noise cancellation, soft memory-foam ear cushions, and a foldable headband.",
+      "images": [],
+      "specs": {
+        "battery_life": "up to 40 hours (ANC off), 30 hours (ANC on)",
+        "charging": "USB-C, full charge in 2.5 hours, 10-minute quick charge gives 5 hours",
+        "bluetooth": "5.3, range up to 10 m",
+        "drivers": "40 mm dynamic",
+        "weight": "250 g",
+        "microphones": "4 (2 for ANC, 2 for calls)",
+        "wired_use": "3.5 mm cable included"
+      },
+      "warranty": {
+        "duration": "Aurora X1 Wireless Headphones is covered by a 2-year limited warranty from the date of delivery.",
+        "coverage": "The warranty covers manufacturing defects in the headphones, battery, and charging port that appear during normal use. We will repair or replace the product at our option.",
+        "exclusions": "The warranty does not cover accidental drops, liquid damage, worn ear cushions, unauthorised repairs, and damage from using a non-USB-C charger.",
+        "how_to_claim": "Contact Aurora support with your order number and a short description of the fault. Support will send a prepaid return label. Repair or replacement is completed after inspection. Keep your proof of purchase, as it may be requested."
+      }
+    },
+    {
+      "slug": "aurora-x1-pro",
+      "name": "Aurora X1 Pro Wireless Headphones",
+      "brand": "Aurora",
+      "category": "audio",
+      "price": "299.00",
+      "in_stock": true,
+      "stock_count": 9,
+      "summary": "Upgraded Aurora headphones adding adaptive noise cancellation, longer battery life, IPX4 splash resistance, and multipoint connection.",
+      "images": [],
+      "specs": {
+        "battery_life": "up to 60 hours (ANC off), 45 hours (ANC on)",
+        "charging": "USB-C, full charge in 3 hours, 10-minute quick charge gives 8 hours",
+        "bluetooth": "5.4, range up to 15 m",
+        "drivers": "45 mm dynamic",
+        "weight": "275 g",
+        "microphones": "6 (4 for ANC, 2 for calls)",
+        "water_resistance": "IPX4 (splash resistant)",
+        "multipoint": "connects to 2 devices at once"
+      },
+      "warranty": {
+        "duration": "Aurora X1 Pro Wireless Headphones is covered by a 2-year limited warranty from the date of delivery.",
+        "coverage": "The warranty covers manufacturing defects in the headphones, battery, charging port, and touch controls. We will repair or replace the product at our option.",
+        "exclusions": "The warranty does not cover accidental drops, submersion in water, worn ear cushions, and unauthorised repairs.",
+        "how_to_claim": "Contact Aurora support with your order number and a description of the fault. Support will arrange a prepaid return and inspect the unit before repair or replacement. Keep your proof of purchase, as it may be requested."
+      }
+    },
+    {
+      "slug": "resonate-m1",
+      "name": "Resonate M1 Portable Speaker",
+      "brand": "Resonate",
+      "category": "audio",
+      "price": "149.00",
+      "in_stock": true,
+      "stock_count": 14,
+      "summary": "Portable Bluetooth speaker with room-filling 20 W sound, rugged IP67 fabric cover, and stereo pairing.",
+      "images": [],
+      "specs": {
+        "battery_life": "up to 18 hours at medium volume",
+        "charging": "USB-C, full charge in 3.5 hours",
+        "bluetooth": "5.3, range up to 20 m",
+        "output": "20 W",
+        "water_resistance": "IP67 (dust-tight, submersible to 1 m for 30 minutes)",
+        "weight": "640 g",
+        "stereo_pairing": "links with a second Resonate M1",
+        "power_bank": "USB-A output charges a phone"
+      },
+      "warranty": {
+        "duration": "Resonate M1 Portable Speaker is covered by a 1-year limited warranty from the date of delivery.",
+        "coverage": "The warranty covers manufacturing defects in the speaker, battery, drivers, and ports. We will repair or replace the product at our option.",
+        "exclusions": "The warranty does not cover water damage when the charging port cover was left open, damaged fabric, cracked casing, and unauthorised repairs.",
+        "how_to_claim": "Register your speaker online, then contact support with the serial number and a short video of the fault. Keep your proof of purchase, as it may be requested."
+      }
+    },
+    {
+      "slug": "tempo-s3",
+      "name": "Tempo S3 Smartwatch",
+      "brand": "Tempo",
+      "category": "wearables",
+      "price": "229.00",
+      "in_stock": true,
+      "stock_count": 11,
+      "summary": "Round everyday smartwatch with an AMOLED display, built-in GPS, 5 ATM water resistance, and lightweight aluminium case.",
+      "images": [],
+      "specs": {
+        "battery_life": "7 days typical use",
+        "charging": "magnetic charger, full charge in 2 hours",
+        "display": "1.4 in AMOLED, 454 x 454 pixels",
+        "water_resistance": "5 ATM (50 m)",
+        "sensors": "optical heart rate, SpO2, accelerometer, gyroscope",
+        "gps": "built-in",
+        "weight": "38 g without strap",
+        "bluetooth": "5.2"
+      },
+      "warranty": {
+        "duration": "Tempo S3 Smartwatch is covered by a 1-year limited warranty from the date of delivery.",
+        "coverage": "The warranty covers manufacturing defects in the watch body, display, battery, and sensors. We will repair or replace the product at our option.",
+        "exclusions": "The warranty does not cover cracked screens, scratches, strap wear, saltwater or hot-water damage, and unauthorised repairs.",
+        "how_to_claim": "Open the Tempo Health app, go to Help, and submit a claim with photos of the fault. You will receive return instructions by email. Keep your proof of purchase, as it may be requested."
+      }
+    },
+    {
+      "slug": "lumen-w1",
+      "name": "Lumen W1 Smartwatch",
+      "brand": "Lumen",
+      "category": "wearables",
+      "price": "279.00",
+      "in_stock": false,
+      "stock_count": 0,
+      "summary": "Rectangular fitness smartwatch featuring dual-band GPS, running metrics, and a 1.9 in AMOLED display.",
+      "images": [],
+      "specs": {
+        "battery_life": "up to 2 days",
+        "charging": "magnetic charger, full charge in 1.5 hours",
+        "display": "1.9 in AMOLED",
+        "water_resistance": "3 ATM (30 m)",
+        "gps": "dual-band",
+        "sensors": "optical heart rate, SpO2, barometer",
+        "weight": "45 g",
+        "bluetooth": "5.3"
+      },
+      "warranty": {
+        "duration": "Lumen W1 Smartwatch is covered by a 2-year limited warranty from the date of delivery.",
+        "coverage": "The warranty covers manufacturing defects in the watch body, display, battery, and sensors. We will repair or replace the product at our option.",
+        "exclusions": "The warranty does not cover cracked glass, strap wear, water damage from hot water or steam, and unauthorised repairs.",
+        "how_to_claim": "Open the Lumen app, choose Support, and submit your serial number and photos. A prepaid return label will be emailed to you. Keep your proof of purchase, as it may be requested."
+      }
+    },
+    {
+      "slug": "halo-r1",
+      "name": "Halo R1 Smart Ring",
+      "brand": "Halo",
+      "category": "wearables",
+      "price": "349.00",
+      "in_stock": true,
+      "stock_count": 7,
+      "summary": "Slim screen-free titanium smart ring tracking sleep, heart rate, skin temperature, and activity with 100 m water resistance.",
+      "images": [],
+      "specs": {
+        "battery_life": "up to 6 days",
+        "charging": "charging case, full charge in 80 minutes",
+        "material": "titanium with a smooth inner resin",
+        "sizes": "6 to 13, sizing kit included",
+        "water_resistance": "100 m",
+        "sensors": "heart rate, skin temperature, accelerometer",
+        "weight": "3 to 5 g depending on size",
+        "bluetooth": "5.1"
+      },
+      "warranty": {
+        "duration": "Halo R1 Smart Ring is covered by a 1-year limited warranty from the date of delivery.",
+        "coverage": "The warranty covers manufacturing defects in the ring body, sensors, battery, and charging case. We will repair or replace the product at our option.",
+        "exclusions": "The warranty does not cover scratches, bent bands, a wrong ring size, lost rings, and damage from heavy lifting or impact.",
+        "how_to_claim": "Contact Halo support with photos of the ring and the serial number printed inside the band. Keep your proof of purchase, as it may be requested."
+      }
+    },
+    {
+      "slug": "vertex-14",
+      "name": "Vertex 14 Laptop",
+      "brand": "Vertex",
+      "category": "computing",
+      "price": "1199.00",
+      "in_stock": true,
+      "stock_count": 5,
+      "summary": "Thin 14-inch laptop for work and study with an 8-core processor, 16 GB RAM, 512 GB NVMe SSD, and 12-hour battery life.",
+      "images": [],
+      "specs": {
+        "display": "14 in IPS, 1920 x 1200, 60 Hz",
+        "processor": "8-core, up to 4.6 GHz",
+        "memory": "16 GB, not upgradeable",
+        "storage": "512 GB NVMe SSD, replaceable",
+        "battery": "up to 12 hours of web browsing",
+        "charging": "65 W USB-C",
+        "ports": "2 x USB-C (1 with Thunderbolt), 1 x USB-A, HDMI, 3.5 mm audio",
+        "weight": "1.35 kg"
+      },
+      "warranty": {
+        "duration": "Vertex 14 Laptop is covered by a 2-year limited warranty from the date of delivery.",
+        "coverage": "The warranty covers manufacturing defects in the motherboard, display, keyboard, battery, and storage drive. We will repair or replace the product at our option.",
+        "exclusions": "The warranty does not cover liquid spills, cracked screens, battery capacity loss below normal ageing, software problems, and damage from unauthorised opening.",
+        "how_to_claim": "Contact Vertex support with the serial number printed under the laptop. Back up your data first. Support will book a repair at an authorised service centre. Keep your proof of purchase, as it may be requested."
+      }
+    },
+    {
+      "slug": "forge-g5",
+      "name": "Forge G5 Wireless Controller",
+      "brand": "Forge",
+      "category": "gaming",
+      "price": "79.00",
+      "in_stock": true,
+      "stock_count": 24,
+      "summary": "Wireless game controller for PC, Android, and Steam Deck with Hall-effect sticks, remappable back buttons, and trigger stops.",
+      "images": [],
+      "specs": {
+        "battery_life": "up to 30 hours (without vibration)",
+        "charging": "USB-C, full charge in 2 hours",
+        "connection": "2.4 GHz dongle, Bluetooth 5.2, or wired USB-C",
+        "latency": "under 8 ms on 2.4 GHz",
+        "sticks": "Hall-effect, drift resistant",
+        "back_buttons": "2, remappable",
+        "weight": "255 g",
+        "vibration": "dual motors"
+      },
+      "warranty": {
+        "duration": "Forge G5 Wireless Controller is covered by an 18-month limited warranty from the date of delivery.",
+        "coverage": "The warranty covers manufacturing defects in the controller, sticks, buttons, battery, and dongle. We will repair or replace the product at our option.",
+        "exclusions": "The warranty does not cover liquid damage, cracked casing, normal wear on grips, and damage from firmware not supplied by Forge.",
+        "how_to_claim": "Submit a claim from Forge Hub or contact support with your serial number. You will receive a return label. Keep your proof of purchase, as it may be requested."
+      }
+    }
+  ]
+}
